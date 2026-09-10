@@ -45,6 +45,10 @@ namespace Skill_Hub_BackEnd.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -54,9 +58,77 @@ namespace Skill_Hub_BackEnd.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ContactEmail");
+                    b.HasIndex("ContactEmail")
+                        .IsUnique();
 
                     b.ToTable("Companies");
+                });
+
+            modelBuilder.Entity("Skill_Hub_BackEnd.Models.JobVacancy", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Department")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("EmploymentType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("ExperienceLevel")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<string>("SalaryRange")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("WhatWeOffer")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyId");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.HasIndex("Status");
+
+                    b.ToTable("JobVacancies");
                 });
 
             modelBuilder.Entity("Skill_Hub_BackEnd.Models.User", b =>
@@ -103,6 +175,17 @@ namespace Skill_Hub_BackEnd.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("Skill_Hub_BackEnd.Models.JobVacancy", b =>
+                {
+                    b.HasOne("Skill_Hub_BackEnd.Models.Company", "Company")
+                        .WithMany("JobVacancies")
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Company");
+                });
+
             modelBuilder.Entity("Skill_Hub_BackEnd.Models.User", b =>
                 {
                     b.HasOne("Skill_Hub_BackEnd.Models.Company", "Company")
@@ -116,6 +199,8 @@ namespace Skill_Hub_BackEnd.Migrations
 
             modelBuilder.Entity("Skill_Hub_BackEnd.Models.Company", b =>
                 {
+                    b.Navigation("JobVacancies");
+
                     b.Navigation("Users");
                 });
 #pragma warning restore 612, 618
