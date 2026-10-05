@@ -89,14 +89,14 @@ jobs:
           DEPLOY_IMAGE=$(echo "${{ steps.meta.outputs.tags }}" | grep ':sha-' | head -n 1)
           echo "image=${DEPLOY_IMAGE}" >> $GITHUB_OUTPUT
 
-      # 8. Authenticate to Azure using OpenID Connect (OIDC) - Passwordless (No secrets/passwords required)
+      # 8. Authenticate to Azure using OpenID Connect (OIDC) via GitHub Secrets
       - name: Log in to Azure (OIDC)
         if: github.event_name != 'pull_request'
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID || 'REDACTED_AZURE_CLIENT_ID' }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID || 'REDACTED_AZURE_TENANT_ID' }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID || 'REDACTED_AZURE_SUBSCRIPTION_ID' }}
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       # 9. Deploy ONLY the new image to Azure Container Apps
       # Note: No registry credentials configured since the GHCR package is public.
